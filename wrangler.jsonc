@@ -1,0 +1,25 @@
+// Worker config. SITE_UID is required — see README for how to find yours.
+// After deploying, attach the worker to your Publish site's domain with a
+// route (e.g. "notes.example.com/*") in the Cloudflare dashboard.
+{
+  "name": "pure-joi",
+  "main": "worker.js",
+  "compatibility_date": "2026-07-01",
+  "vars": {
+    // Your Obsidian Publish site uid (32 hex chars). Required.
+    "SITE_UID": "ac40302d69df4b0603ece29d66117da3",
+    // Obsidian Publish origin serving your site's content. Rarely needs changing.
+    "PUBLISH_HOST": "publish-01.obsidian.md",
+    // Seconds to cache markdown responses and the permalink map.
+    "CACHE_TTL": "300",
+    // Deepest folder heading level in /llms.txt, clamped from 2 through 6.
+    "LLMS_HEADING_DEPTH": "3",
+    // Set to 0 to omit the site-index pointer from markdown responses.
+    "MD_POINTER": "1",
+    // Frontmatter in markdown responses: 1 serves it verbatim, 0 strips it,
+    // a comma-separated key list (e.g. "aliases,icon") omits just those keys.
+    "MD_FRONTMATTER": "1",
+    // Set to 0 to omit alternate link tags and Link headers on passthrough HTML.
+    "HTML_HINTS": "1"
+  }
+}
